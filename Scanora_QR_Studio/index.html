@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Scanora — QR Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Scanora home">
+        <span class="brand-mark">S</span>
+        <span><strong>Scanora</strong><small>QR STUDIO</small></span>
+      </a>
+      <div class="side-intro">
+        <span class="eyebrow">YOUR QR WORKSPACE</span>
+        <h1>Make every<br>scan count.</h1>
+        <p>Create, scan and restore QR codes in one simple workspace.</p>
+      </div>
+      <nav class="nav-tabs" aria-label="QR tools">
+        <button class="nav-tab active" data-tab="generator"><span>▦</span><span><b>QR Generator</b><small>Create a custom QR</small></span></button>
+        <button class="nav-tab" data-tab="scanner"><span>⌗</span><span><b>QR Scanner</b><small>Read an existing QR</small></span></button>
+        <button class="nav-tab" data-tab="restore"><span aria-hidden="true">⟳</span><span><b>QR Clone & Restore</b><small>Recover and recreate</small></span></button>
+      </nav>
+      <div class="sidebar-note"><span class="note-icon" aria-hidden="true">▣</span><div><b>Private by design</b><p>Images are processed locally in your browser. Nothing is uploaded to a server.</p></div></div>
+      <div class="side-footer">SCANORA <span>•</span> CREATE. SCAN. RESTORE.</div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div><span class="eyebrow" id="pageEyebrow">CREATE</span><h2 id="pageTitle">QR Generator</h2></div>
+        <div class="local-pill"><i></i> Browser-based tools</div>
+      </header>
+
+      <!-- GENERATOR -->
+      <section class="tool-panel active" id="panel-generator">
+        <div class="content-grid">
+          <div class="form-card">
+            <div class="card-heading"><span class="step">01</span><div><h3>Create your QR code</h3><p>Enter content and customize the center logo.</p></div></div>
+            <label for="qrText">Website URL or text</label>
+            <textarea id="qrText" rows="3" placeholder="https://yourwebsite.com"></textarea>
+            <p class="hint">Short URLs usually produce simpler, less dense QR patterns.</p>
+
+            <label for="logoSelect">Center logo</label>
+            <select id="logoSelect">
+              <option value="none">No logo</option>
+              <option value="instagram">Instagram</option>
+              <option value="facebook">Facebook</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="tiktok">TikTok</option>
+              <option value="youtube">YouTube</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="twitter">X / Twitter</option>
+              <option value="telegram">Telegram</option>
+              <option value="custom">Upload my logo</option>
+            </select>
+            <div id="customLogoWrap" class="upload-inline" hidden>
+              <label class="file-button" for="logoFile">Choose logo image</label>
+              <input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp">
+              <span class="hint">Transparent PNG recommended. Maximum 5 MB.</span>
+            </div>
+            <div id="logoSelected" class="selected-file" hidden><img id="logoThumb" alt=""><span id="logoLabel"></span><button id="clearLogo" type="button" aria-label="Remove logo">×</button></div>
+
+            <div class="option-row">
+              <div><b>QR output style</b><small>Classic square modules</small></div>
+              <span class="style-chip">BLACK / WHITE</span>
+            </div>
+            <button class="primary-btn" id="generateBtn">Generate QR code <span>↗</span></button>
+            <p class="inline-status" id="generatorStatus" role="status"></p>
+          </div>
+
+          <div class="preview-card">
+            <div class="preview-heading"><div><span class="eyebrow">LIVE OUTPUT</span><h3>Your QR preview</h3></div><span class="status-pill"><i></i> Ready</span></div>
+            <div class="qr-stage">
+              <div id="qrOutput" class="qr-output">
+                <div class="empty-qr"><div class="empty-symbol">▦</div><b>Your QR appears here</b><p>Enter content and select Generate QR code.</p></div>
+              </div>
+            </div>
+            <div class="output-meta"><span>High error correction (H)</span><span>1200 × 1200 px</span></div>
+            <button class="dark-btn" id="downloadQrBtn" disabled>↓ Download PNG</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCANNER -->
+      <section class="tool-panel" id="panel-scanner">
+        <div class="single-grid">
+          <div class="form-card">
+            <div class="card-heading"><span class="step">02</span><div><h3>Scan a QR image</h3><p>Upload a QR code image to read its encoded content.</p></div></div>
+            <label class="drop-zone" for="scanFile" id="scanDrop">
+              <span class="drop-icon">↑</span><b>Choose a QR image</b><small>or drag and drop it here</small><em>PNG, JPG, JPEG or WebP · up to 12 MB</em>
+            </label>
+            <input id="scanFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <div id="scanStatus" class="message" role="status">Your image is processed locally in this browser.</div>
+          </div>
+          <div class="preview-card">
+            <div class="preview-heading"><div><span class="eyebrow">DECODED CONTENT</span><h3>Scan result</h3></div></div>
+            <div id="scanResult" class="result-empty"><span>⌗</span><b>No QR scanned yet</b><p>Upload an image containing a QR code.</p></div>
+            <div id="scanDecoded" class="decoded-box" hidden>
+              <span class="success-label">✓ QR data found</span>
+              <textarea id="decodedText" rows="5" readonly></textarea>
+              <div class="button-row"><button class="secondary-btn" id="copyDecoded">Copy content</button><button class="primary-btn compact" id="sendToGenerator">Open in generator ↗</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESTORE -->
+      <section class="tool-panel" id="panel-restore">
+        <div class="single-grid">
+          <div class="form-card">
+            <div class="card-heading"><span class="step">03</span><div><h3>Clone & restore a QR</h3><p>Try to recover readable data from a blurry, faded or rotated QR image, then rebuild it cleanly.</p></div></div>
+            <label class="drop-zone restore-zone" for="restoreFile" id="restoreDrop">
+              <span class="drop-icon restore-drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true">
+                  <path d="M34.5 15.5A15 15 0 1 0 39 25" />
+                  <path d="M34.5 7v9h-9" />
+                  <rect x="16" y="20" width="5" height="5" rx=".5"/>
+                  <rect x="27" y="20" width="5" height="5" rx=".5"/>
+                  <rect x="16" y="31" width="5" height="5" rx=".5"/>
+                  <path d="M27 31h5v5h-5z"/>
+                </svg>
+              </span><b>Upload the QR image to restore</b><small>We’ll try several image-processing passes.</small><em>PNG, JPG, JPEG or WebP · up to 12 MB</em>
+            </label>
+            <input id="restoreFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <div class="restore-steps">
+              <div><span>1</span><p><b>Analyze</b><small>Read original image</small></p></div>
+              <div><span>2</span><p><b>Enhance</b><small>Try contrast and threshold</small></p></div>
+              <div><span>3</span><p><b>Rebuild</b><small>Generate a clean QR</small></p></div>
+            </div>
+            <div id="restoreStatus" class="message" role="status">Recovery works only when enough QR information remains visible.</div>
+          </div>
+          <div class="preview-card">
+            <div class="preview-heading"><div><span class="eyebrow">RESTORED OUTPUT</span><h3>Clean QR preview</h3></div></div>
+            <div id="restoreOutput" class="restore-output">
+              <div class="result-empty"><span class="restore-empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true">
+                  <path d="M9 9h11v11H9zM28 9h11v11H28zM9 28h11v11H9z" />
+                  <path d="M28 28h4v4h-4zM36 28h3v3h-3zM28 36h11v3H28zM35 34v-3" />
+                </svg>
+              </span><b>Nothing restored yet</b><p>Your recreated QR will appear here after successful decoding.</p></div>
+            </div>
+            <button class="dark-btn" id="downloadRestoredBtn" disabled>↓ Download restored PNG</button>
+            <button class="text-btn" id="restoreToGenerator" disabled>Customize this QR in Generator ↗</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="workspace-footer">© 2026 Scanora. QR processing happens on your device.</footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
